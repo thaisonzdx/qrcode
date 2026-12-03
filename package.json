@@ -4,7 +4,14 @@
   "description": "Dependency-free QR Code generator for browsers, Node.js, edge runtimes and React Server Components.",
   "license": "MIT",
   "author": "Thai Son",
-  "keywords": ["qrcode", "qr", "svg", "canvas", "isomorphic", "react-server-components"],
+  "keywords": [
+    "qrcode",
+    "qr",
+    "svg",
+    "canvas",
+    "isomorphic",
+    "react-server-components"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -21,9 +28,21 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./canvas": {
+      "import": {
+        "types": "./dist/canvas.d.ts",
+        "default": "./dist/canvas.js"
+      },
+      "require": {
+        "types": "./dist/canvas.d.cts",
+        "default": "./dist/canvas.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "engines": {
     "node": ">=18"
   },
