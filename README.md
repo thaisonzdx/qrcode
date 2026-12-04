@@ -208,6 +208,16 @@ pnpm lint && pnpm typecheck
 Point `QRCODEGEN_REFERENCE` at upstream's `typescript-javascript/qrcodegen.ts`; by default the
 test looks in `../.local/QR-Code-generator`. The suite is skipped when the file is not there.
 
+## Versioning
+
+Releases use calendar versioning, `YY.M.D`: the release date, e.g. `26.12.4` for 4 December
+2026. Month and day are not zero-padded, because semver (and so npm) rejects leading zeros.
+Set today's version with:
+
+```sh
+pnpm version:calver
+```
+
 ## License
 
 MIT. The encoding core is © Project Nayuki, MIT; see [LICENSE](LICENSE).

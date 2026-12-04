@@ -1,6 +1,6 @@
 {
   "name": "@thaisonzdx/qrcode",
-  "version": "0.1.0",
+  "version": "26.12.4",
   "description": "Dependency-free QR Code generator for browsers, Node.js, edge runtimes and React Server Components.",
   "license": "MIT",
   "author": "Thai Son",
@@ -57,7 +57,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "tsup",
-    "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm test"
+    "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm test",
+    "version:calver": "node scripts/calver.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
