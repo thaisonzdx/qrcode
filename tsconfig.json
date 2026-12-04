@@ -9,7 +9,9 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    // The library must run in browsers and edge runtimes: no Node.js globals in src/.
+    "types": []
   },
-  "include": ["src", "test", "*.ts"]
+  "include": ["src"]
 }

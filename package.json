@@ -2,8 +2,6 @@
   "name": "@thaisonzdx/qrcode",
   "version": "26.12.4",
   "description": "Dependency-free QR Code generator for browsers, Node.js, edge runtimes and React Server Components.",
-  "license": "MIT",
-  "author": "Thai Son",
   "keywords": [
     "qrcode",
     "qr",
@@ -12,6 +10,16 @@
     "isomorphic",
     "react-server-components"
   ],
+  "homepage": "https://github.com/thaisonzdx/qrcode#readme",
+  "bugs": {
+    "url": "https://github.com/thaisonzdx/qrcode/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thaisonzdx/qrcode.git"
+  },
+  "license": "MIT",
+  "author": "Thai Son",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -52,7 +60,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -62,6 +70,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
+    "@types/node": "^22.20.7",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.0",
     "tsup": "^9.0.0",

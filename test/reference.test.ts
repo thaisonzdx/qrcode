@@ -8,6 +8,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { transformSync } from "esbuild";
 import { describe, expect, test } from "vitest";
@@ -16,7 +17,7 @@ import { Ecc, QrCode, QrSegment, encodeQr, type EccLevel } from "../src/index";
 
 const referencePath = resolve(
   process.env.QRCODEGEN_REFERENCE ??
-    resolve(__dirname, "../../.local/QR-Code-generator/typescript-javascript/qrcodegen.ts"),
+    fileURLToPath(new URL("../../.local/QR-Code-generator/typescript-javascript/qrcodegen.ts", import.meta.url)),
 );
 const hasReference = existsSync(referencePath);
 
