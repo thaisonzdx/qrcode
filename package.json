@@ -1,6 +1,6 @@
 {
   "name": "@thaisonzdx/qrcode",
-  "version": "26.12.4",
+  "version": "26.12.7",
   "description": "Zero-dependency QR code generator in TypeScript: SVG string, data URL and canvas output. Runs in browsers, Node.js, Deno, Bun, edge runtimes and React Server Components (Next.js). ~5 kB gzipped.",
   "keywords": [
     "qrcode",
