@@ -1,0 +1,54 @@
+# @thaisonzdx/qrcode
+
+> Zero-dependency QR code generator for JavaScript and TypeScript (~5 kB gzipped). Outputs an SVG string, an SVG `data:` URL, or draws to a canvas. The main entry uses no DOM or Node.js APIs, so it runs in browsers, Node.js >= 18, Deno, Bun, edge runtimes and React Server Components. ESM + CommonJS, TypeScript types included. MIT. Encoder based on Project Nayuki's QR Code generator.
+
+Install: `npm install @thaisonzdx/qrcode`
+
+## Entry points
+
+- `@thaisonzdx/qrcode`: works everywhere. Exports `encodeQr`, `eccLevelOf`, `toMatrix`, `toSvgString`, `toSvgDataUrl`, `qrToSvgString`, `qrToSvgDataUrl`, and classes `QrCode`, `QrSegment`, `Ecc`, `Mode`.
+- `@thaisonzdx/qrcode/canvas`: browser and workers only. Exports `drawToCanvas(qr, canvas, options?)` for `HTMLCanvasElement` and `OffscreenCanvas`.
+
+## API
+
+- `encodeQr(data: string | Uint8Array | number[], options?) => QrCode`. Options: `ecc` ("low" | "medium" | "quartile" | "high", default "medium"), `minVersion` (1), `maxVersion` (40), `mask` (-1 = auto, or 0–7), `boostEcc` (true). Throws `RangeError` if data does not fit.
+- `QrCode` has `size`, `version`, `mask`, `errorCorrectionLevel`, `getModule(x, y): boolean` (true = dark).
+- `toMatrix(qr, border = 4) => boolean[][]`: row-major grid including quiet zone.
+- `toSvgString(qr, options?) => string` and `toSvgDataUrl(qr, options?) => string`.
+- `qrToSvgString(data, options?)` / `qrToSvgDataUrl(data, options?)`: encode + render in one call; options combine encoding and rendering options.
+- Rendering options (all renderers): `border` (4), `scale` (8 px per module), `size` (total px, overrides scale), `light` ("#ffffff"), `dark` ("#000000"), `radius` (0–0.5, fraction of a module), `style` ("smooth" | "dots", default "smooth").
+
+## Examples
+
+```ts
+import { qrToSvgString, qrToSvgDataUrl } from "@thaisonzdx/qrcode";
+
+const svg = qrToSvgString("https://example.com");                 // SVG markup
+const src = qrToSvgDataUrl("https://example.com", { ecc: "high" }); // for <img src>
+```
+
+```ts
+// Route handler / edge function returning an image
+export async function GET(request: Request) {
+  const value = new URL(request.url).searchParams.get("value") ?? "";
+  return new Response(qrToSvgString(value), { headers: { "content-type": "image/svg+xml; charset=utf-8" } });
+}
+```
+
+```tsx
+// Browser canvas (client component); export PNG with canvas.toDataURL("image/png")
+import { encodeQr } from "@thaisonzdx/qrcode";
+import { drawToCanvas } from "@thaisonzdx/qrcode/canvas";
+drawToCanvas(encodeQr(value), canvasElement, { scale: 6, radius: 0.5 });
+```
+
+## Notes
+
+- No server-side PNG encoder; use SVG on the server, canvas for PNG in the browser.
+- Max capacity at version 40, low ECC: 7089 numeric, 4296 alphanumeric, 2953 bytes.
+- Kanji text is encoded as UTF-8 bytes.
+
+## Links
+
+- README: https://github.com/thaisonzdx/qrcode#readme
+- npm: https://www.npmjs.com/package/@thaisonzdx/qrcode

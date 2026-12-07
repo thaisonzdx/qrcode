@@ -1,8 +1,14 @@
-# @thaisonzdx/qrcode
+# @thaisonzdx/qrcode — zero-dependency QR code generator for JavaScript & TypeScript
 
-Dependency-free QR Code generator. Pure computation plus string/canvas rendering, so the
-same code runs in the browser, in Node.js, on edge runtimes and inside React Server
-Components.
+[![npm version](https://img.shields.io/npm/v/@thaisonzdx/qrcode.svg)](https://www.npmjs.com/package/@thaisonzdx/qrcode)
+[![npm bundle size](https://img.shields.io/bundlephobia/minzip/@thaisonzdx/qrcode)](https://bundlephobia.com/package/@thaisonzdx/qrcode)
+[![types](https://img.shields.io/npm/types/@thaisonzdx/qrcode.svg)](https://www.npmjs.com/package/@thaisonzdx/qrcode)
+[![license](https://img.shields.io/npm/l/@thaisonzdx/qrcode.svg)](LICENSE)
+
+**`@thaisonzdx/qrcode` generates QR codes as SVG strings, `data:` URLs or canvas drawings,
+with no dependencies and about 5 kB gzipped.** It is pure computation with no DOM or
+Node.js APIs in the main entry, so the same code runs in the browser, Node.js, Deno, Bun,
+edge runtimes (Cloudflare Workers, Vercel Edge) and React Server Components in Next.js.
 
 - Encoding core vendored from [Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library)
   (MIT), converted to an ES module and tested module-for-module against upstream.
@@ -185,6 +191,44 @@ const qr = QrCode.encodeSegments(
   Ecc.LOW,
 );
 ```
+
+## FAQ
+
+### How do I generate a QR code in JavaScript without dependencies?
+
+Install `@thaisonzdx/qrcode` and call `qrToSvgString("your text")`. It returns a complete SVG
+document as a string; nothing else is installed.
+
+### How do I render a QR code in a Next.js Server Component?
+
+Use `qrToSvgDataUrl(value)` and put the result in `<img src>`. It needs no browser APIs, no
+`"use client"` and no `dangerouslySetInnerHTML`. See [React Server Component](#react-server-component).
+
+### How do I return a QR code image from an API route or edge function?
+
+Return `qrToSvgString(value)` with `content-type: image/svg+xml`. See
+[Route handler returning an image](#route-handler-returning-an-image); the same code works in
+Cloudflare Workers, Vercel Edge, Deno and Bun.
+
+### How do I get a PNG QR code?
+
+Draw it with `drawToCanvas` from `@thaisonzdx/qrcode/canvas`, then call
+`canvas.toDataURL("image/png")` or `OffscreenCanvas.convertToBlob()`. The library does not
+encode PNG on the server; SVG is the server-side format.
+
+### How do I make rounded or dotted QR codes, or change colors?
+
+Pass `radius` (`0`–`0.5`), `style: "smooth" | "dots"`, `dark` and `light` to any renderer.
+
+### Which error correction level should I use?
+
+`"medium"` (default) suits most screens. Use `"quartile"` or `"high"` for printed codes, codes
+that may get damaged, or codes with a logo placed over them.
+
+### Is the output correct?
+
+The encoder is Project Nayuki's QR Code generator, and the test suite compares every symbol
+against the upstream implementation.
 
 ## Notes and limits
 
